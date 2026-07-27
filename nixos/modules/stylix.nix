@@ -23,6 +23,8 @@
     }
   ];
 
+  stylix.targets.qt.platform = lib.mkForce "qtct";
+
   # Modern Dark Theme Palette (Pick your favorite below)
   # 1. Catppuccin Mocha (Rich, vibrant dark pastel)
   stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/purpledream.yaml";

@@ -1,6 +1,8 @@
-{ config, pkgs, ... }:
-
 {
+  config,
+  pkgs,
+  ...
+}: {
   # ---------------------------------------------------------
   # Kitty Terminal Configuration
   # ---------------------------------------------------------
@@ -25,6 +27,7 @@
       hms = "home-manager switch --flake ~/dotfiles#ravenousbyte@nixos";
       nixos = "nvim ~/dotfiles";
       nixup = "nix flake update --flake ~/dotfiles";
+      pint = "cd /mnt/Windows/Storage/PintosUbuntu/SharedFolder/repo/pintos";
     };
 
     history = {
@@ -39,12 +42,12 @@
   programs.starship = {
     enable = true;
     enableZshIntegration = true;
-    
+
     # Custom prompt layout settings
     settings = {
       add_newline = false;
       line_break.disabled = true;
-      
+
       character = {
         success_symbol = "[➜](bold green)";
         error_symbol = "[➜](bold red)";

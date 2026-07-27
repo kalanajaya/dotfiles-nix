@@ -121,6 +121,9 @@
 
     #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     #  wget
+
+    # for libvirtd
+    virtiofsd
   ];
 
   # --- GAMING INFRASTRUCTURE ---
@@ -182,6 +185,8 @@
       package = pkgs.qemu_kvm;
       runAsRoot = false; # Runs QEMU as an unprivileged user for security
       swtpm.enable = true; # Required for Windows 11 TPM emulation
+      # Expose virtiofsd daemon to QEMU/libvirt
+      vhostUserPackages = [pkgs.virtiofsd];
     };
   };
 
@@ -200,4 +205,10 @@
       CUDA_CACHE_PATH = "/var/lib/ollama/.nv";
     };
   };
+
+  # Enable V4L2 Loopback for OBS Virtual Camera
+  boot.extraModulePackages = with config.boot.kernelPackages; [
+    v4l2loopback
+  ];
+  boot.kernelModules = ["v4l2loopback"];
 }

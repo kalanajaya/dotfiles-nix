@@ -14,6 +14,17 @@
     enable = true;
   };
 
+  programs.obs-studio = {
+    enable = true;
+    plugins = with pkgs.obs-studio-plugins; [
+      wlrobs
+      obs-vaapi
+      obs-vkcapture
+      obs-backgroundremoval
+      obs-pipewire-audio-capture
+    ];
+  };
+
   # automatically detect and go into nix shells
   programs.direnv = {
     enable = true;
