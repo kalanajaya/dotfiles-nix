@@ -15,8 +15,9 @@
     ./modules/de.nix
     ./modules/fonts.nix
     ./modules/power.nix
-    ./modules/stylix.nix
+    #./modules/stylix.nix
     ./modules/cs.nix
+    ./modules/quickshell.nix
 
     #<home-manager/nixos>
   ];

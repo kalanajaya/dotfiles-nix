@@ -3,7 +3,7 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("${pkgs.kdePackages.polkit-kde-agent-1}/polkit-kde-authentication-agent-1")
   --#hl.exec_cmd("swaync &")
   --hl.exec_cmd("waybar &")
-  hl.exec_cmd("quickshell -p ~/repos/toothpick/bar.qml &") --testing quickshell
+  hl.exec_cmd("quickshell -c toothpick &") --testing quickshell
 
   -- Clipboard: history
   --hl.exec_cmd("wl-paste --watch cliphist store")

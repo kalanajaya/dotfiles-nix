@@ -70,5 +70,6 @@
     ".config/nvim".source = ./dotfiles/nvim;
     ".config/kitty".source = ./dotfiles/kitty;
     ".config/waybar".source = ./dotfiles/waybar;
+    ".config/wallust".source = ./dotfiles/wallust;
   };
 }

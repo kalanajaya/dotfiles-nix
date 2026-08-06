@@ -1,0 +1,9 @@
+# ~/.config/wallust/wallust.toml
+backend = "resized" # Uses a fast image processing backend
+color_space = "lab" # CIELAB color space for better harmony
+
+[templates]
+quickshell = { template = "quickshell.json", target = "~/.cache/wallust/quickshell-colors.json" }
+
+# You can add templates for other apps here too, e.g., Neovim, Waybar, Kitty
+# kitty = { template = "kitty.conf", target = "~/.config/kitty/colors.conf" }
