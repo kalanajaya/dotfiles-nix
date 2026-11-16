@@ -1,6 +1,6 @@
 hl.on("hyprland.start", function()
   hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-  hl.exec_cmd("${pkgs.kdePackages.polkit-kde-agent-1}/polkit-kde-authentication-agent-1")
+  hl.exec_cmd("systemctl --user start plasma-polkit-agent.service")
   --#hl.exec_cmd("swaync &")
   --hl.exec_cmd("waybar &")
   hl.exec_cmd("quickshell -c toothpick &") --testing quickshell

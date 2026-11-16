@@ -59,6 +59,17 @@
   environment.systemPackages = with pkgs; [
     vulkan-tools
     vulkan-loader
+
+    # Intel driver for QuickSync
+    intel-media-driver
+
+    # NVIDIA driver wrapper
+    nvidia-vaapi-driver
+
+    # Fallback for older apps
+    libvdpau-va-gl
+
+    vulkan-validation-layers
   ];
   # needed for ollama
   hardware.nvidia-container-toolkit.enable = true;

@@ -1,8 +1,17 @@
 {
   config,
+  lib,
   pkgs,
+  inputs,
+  options,
   ...
-}: {
+}: let
+  username = "ravenousbyte";
+  userDescription = "Kalana Jayawardena";
+  homeDirectory = "/home/${username}";
+  hostName = "nixos";
+  timeZone = "Asia/Colombo";
+in {
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
@@ -18,7 +27,9 @@
     #./modules/stylix.nix
     ./modules/cs.nix
     ./modules/quickshell.nix
-
+    ./modules/gaming.nix
+    ./modules/virtualization.nix
+    ./modules/disks.nix
     #<home-manager/nixos>
   ];
 
@@ -29,7 +40,7 @@
   security.pam.services.login.kwallet.enable = true;
 
   # Set your time zone.
-  time.timeZone = "Asia/Colombo";
+  time.timeZone = timeZone;
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
@@ -109,19 +120,6 @@
 
   system.stateVersion = "26.05";
 
-  xdg.portal = {
-    enable = true;
-    config = {
-      hyprland = {
-        default = [
-          "hyprland"
-          "kde"
-        ];
-      };
-    };
-    configPackages = with pkgs; [
-      xdg-desktop-portal-hyprland
-      kdePackages.xdg-desktop-portal-kde
-    ];
-  };
+  # Automatically bridges standard paths like /usr/bin to the Nix store
+  services.envfs.enable = true;
 }

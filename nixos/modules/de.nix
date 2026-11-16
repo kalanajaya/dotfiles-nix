@@ -1,6 +1,4 @@
-{ pkgs, ... }:
-
-{
+{pkgs, ...}: {
   ################################################################################
   #######################    KDE     #############################################
   ################################################################################
@@ -19,12 +17,22 @@
     xwayland.enable = true;
   };
 
-  environment.systemPackages = with pkgs; [
-    waybar 
-    kitty # required for the default Hyprland config
-  ];
-
   # Optional, hint Electron apps to use Wayland:
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
-  }
+  # Consolidated XDG Desktop Portals
+  xdg.portal = {
+    enable = true;
+    config = {
+      hyprland = {
+        default = [
+          "hyprland"
+          "kde"
+        ];
+      };
+    };
+    extraPortals = [
+      pkgs.xdg-desktop-portal-gtk
+    ];
+  };
+}

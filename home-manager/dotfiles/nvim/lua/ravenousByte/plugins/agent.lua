@@ -1,88 +1,41 @@
 return {
-  --[[	--AI Agent for local ollama
+  --[[
   {
-    'frankroeder/parrot.nvim',
-    dependencies = { 'ibhagwan/fzf-lua', 'nvim-lua/plenary.nvim' },
-    -- optionally include "folke/noice.nvim" or "rcarriga/nvim-notify" for beautiful notifications
-    config = function()
-      require('parrot').setup {
-        -- Providers must be explicitly set up to make them available.
-        providers = {
-          ollama = {
-            name = 'ollama',
-            endpoint = 'http://localhost:11434/api/chat',
-            api_key = '', -- not required for local Ollama
-            params = {
-              chat = { temperature = 1.5, top_p = 1, num_ctx = 8192, min_p = 0.05 },
-              command = { temperature = 1.5, top_p = 1, num_ctx = 8192, min_p = 0.05 },
-            },
-            topic_prompt = [[
-            Summarize the chat above and only provide a short headline of 2 to 3
-            words without any opening phrase like "Sure, here is the summary",
-            "Sure! Here's a shortheadline summarizing the chat" or anything similar.
-            ]]
-  --[[,
-            topic = {
-              model = 'deepseek-coder-v2',
-              params = { max_tokens = 32 },
-            },
-            headers = {
-              ['Content-Type'] = 'application/json',
-            },
-            models = {
-              'deepseek-coder-v2',
-              --"codestral",
-              --"llama3.2",
-              --"gemma3",
-            },
-            resolve_api_key = function()
-              return true
-            end,
-            process_stdout = function(response)
-              if response:match 'message' and response:match 'content' then
-                local ok, data = pcall(vim.json.decode, response)
-                if ok and data.message and data.message.content then
-                  return data.message.content
-                end
-              end
-            end,
-            get_available_models = function(self)
-              local url = self.endpoint:gsub('chat', '')
-              local logger = require 'parrot.logger'
-              local job = Job:new({
-                command = 'curl',
-                args = { '-H', 'Content-Type: application/json', url .. 'tags' },
-              }):sync()
-              local parsed_response = require('parrot.utils').parse_raw_response(job)
-              self:process_onexit(parsed_response)
-              if parsed_response == '' then
-                logger.debug('Ollama server not running on ' .. endpoint_api)
-                return {}
-              end
+    'yetone/avante.nvim',
+    event = 'VeryLazy',
+    build = 'make', -- Make sure gnumake, cargo, and rustc are in your Nix environment
+    opts = {
+      -- Set your default provider here
+      provider = 'openai', -- Options: "claude", "openai", "copilot", "azure", "gemini", "ollama"
+      auto_suggestions_provider = 'openai',
 
-              local success, parsed_data = pcall(vim.json.decode, parsed_response)
-              if not success then
-                logger.error('Ollama - Error parsing JSON: ' .. vim.inspect(parsed_data))
-                return {}
-              end
+      -- Provider-specific configurations
+      openai = {
+        endpoint = 'https://api.openai.com/v1',
+        model = 'gpt-4o',
+        temperature = 0,
+        max_tokens = 4096,
+      },
 
-              if not parsed_data.models then
-                logger.error "Ollama - No models found. Please use 'ollama pull' to download one."
-                return {}
-              end
+      claude = {
+        endpoint = 'https://api.anthropic.com',
+        model = 'claude-3-5-sonnet-20240620',
+        temperature = 0,
+        max_tokens = 4096,
+      },
 
-              local names = {}
-              for _, model in ipairs(parsed_data.models) do
-                table.insert(names, model.name)
-              end
-
-              return names
-            end,
-          },
-        },
-      }
-    end,
-  },
-	]]
-  --
+      gemini = {
+        endpoint = 'https://generativelanguage.googleapis.com/v1beta/models',
+        model = 'gemini-1.5-pro-latest',
+        temperature = 0,
+        max_tokens = 4096,
+      },
+    },
+    dependencies = {
+      'nvim-treesitter/nvim-treesitter',
+      'stevearc/dressing.nvim',
+      'nvim-lua/plenary.nvim',
+      'MunifTanjim/nui.nvim',
+    },
+  },]]
 }

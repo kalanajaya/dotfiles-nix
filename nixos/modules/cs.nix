@@ -10,6 +10,7 @@
     pkgsCross.riscv64-embedded.buildPackages.gcc
     pkgsCross.riscv32-embedded.buildPackages.gcc
     vscode-fhs
+    protege-distribution
   ];
 
   #pre-compiled Linux binaries to just work out of the box

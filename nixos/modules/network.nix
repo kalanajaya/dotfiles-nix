@@ -16,7 +16,14 @@
     enable = true;
 
     # Open ports for Syncthing
-    allowedTCPPorts = [8384 22000];
+    # vite 5173
+    allowedTCPPorts = [
+      8384
+      22000
+      5173 # vite frontend
+      8000 #
+      80
+    ];
     allowedUDPPorts = [22000 21027];
 
     # Open a range for KDE Connect

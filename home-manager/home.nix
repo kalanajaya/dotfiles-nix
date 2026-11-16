@@ -2,7 +2,9 @@
   config,
   pkgs,
   ...
-}: {
+}: let
+  dotfilesDir = "${config.home.homeDirectory}/dotfiles/home-manager/dotfiles";
+in {
   imports = [
     ./modules/mpd.nix
     ./modules/terminal.nix
@@ -12,6 +14,8 @@
     ./modules/yazi.nix
     ./modules/network.nix
     ./modules/quickshell.nix
+    ./modules/dev.nix
+    ./modules/desktop.nix
   ];
 
   # Home Manager needs a bit of information about you and the paths it should
@@ -28,30 +32,8 @@
   # release notes.
   home.stateVersion = "26.05"; # Please read the comment before changing.
 
-  # The home.packages option allows you to install Nix packages into your
-  # environment.
-  home.packages = [
-    # # Adds the 'hello' command to your environment. It prints a friendly
-    # # "Hello, world!" when run.
-    # pkgs.hello
-
-    # # It is sometimes useful to fine-tune packages, for example, by applying
-    # # overrides. You can do that directly here, just don't forget the
-    # # parentheses. Maybe you want to install Nerd Fonts with a limited number of
-    # # fonts?
-    # (pkgs.nerdfonts.override { fonts = [ "FantasqueSansMono" ]; })
-
-    # # You can also create simple shell scripts directly inside your
-    # # configuration. For example, this adds a command 'my-hello' to your
-    # # environment:
-    # (pkgs.writeShellScriptBin "my-hello" ''
-    #   echo "Hello, ${config.home.username}!"
-    # '')
-
-    pkgs.stylua # Lua Formatter
-    pkgs.nixd
-    pkgs.alejandra
-  ];
+  # User packages are modularized in modules/dev.nix, modules/desktop.nix, etc.
+  home.packages = [];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
@@ -66,10 +48,10 @@
     #   org.gradle.console=verbose
     #   org.gradle.daemon.idletimeout=3600000
     # '';
-    ".config/hypr".source = ./dotfiles/hypr;
-    ".config/nvim".source = ./dotfiles/nvim;
-    ".config/kitty".source = ./dotfiles/kitty;
-    ".config/waybar".source = ./dotfiles/waybar;
-    ".config/wallust".source = ./dotfiles/wallust;
+    ".config/hypr".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/hypr";
+    ".config/nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/nvim";
+    ".config/kitty".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/kitty";
+    ".config/waybar".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/waybar";
+    ".config/wallust".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/wallust";
   };
 }

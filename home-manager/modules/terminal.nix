@@ -24,7 +24,6 @@
       v = "nvim";
       ff = "fastfetch";
       nrs = "sudo nixos-rebuild switch --flake ~/dotfiles#nixos && nvd diff /run/booted-system /run/current-system";
-      hms = "home-manager switch --flake ~/dotfiles#ravenousbyte@nixos";
       nixos = "nvim ~/dotfiles";
       nixup = "nix flake update --flake ~/dotfiles";
       pint = "cd /mnt/Windows/Storage/PintosUbuntu/SharedFolder/repo/pintos";

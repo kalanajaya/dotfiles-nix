@@ -1,4 +1,8 @@
 # .gitignore
+# Nix build outputs
+result
+result-*
+
 # Exclude hardware configuration if keeping repo generic
 nixos/hardware-configuration.nix 
 secrets/

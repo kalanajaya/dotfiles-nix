@@ -1,6 +1,8 @@
-{ config, pkgs, ... }:
-
 {
+  config,
+  pkgs,
+  ...
+}: {
   home.packages = [
     pkgs.rmpc
   ];
@@ -13,7 +15,7 @@
     musicDirectory = "${config.home.homeDirectory}/Music";
     playlistDirectory = "${config.home.homeDirectory}/.config/mpd/playlists";
     dbFile = "${config.home.homeDirectory}/.config/mpd/database";
-    
+
     # Force Home Manager to cleanly own the network configurations
     network.listenAddress = "127.0.0.1";
     network.port = 6600;
@@ -202,7 +204,7 @@
                 noise_reduction: 60,
                 monstercat: true,
                 waves: false,
-            ),        
+            ),
             input: (
                 method: Fifo,
                 source: "${config.home.homeDirectory}/.config/mpd/mpd.fifo",
@@ -238,7 +240,7 @@
                                     ),
                                 ],
                             ),
-                        ), 
+                        ),
                         (
                             size: "65%",
                             pane: Split(
@@ -316,9 +318,9 @@
                     direction: Vertical,
                     panes: [
                         (
-                            size: "100%", 
-                            borders: "ALL", 
-                            border_symbols: Rounded, 
+                            size: "100%",
+                            borders: "ALL",
+                            border_symbols: Rounded,
                             pane: Pane(Browser(
                                 root_tag: "albumartist"
                             ))
@@ -558,12 +560,12 @@
             ),
             "elapsed_and_bitrate": Pane(Property(
                 content: [
-                    (kind: Property(Status(Elapsed))), 
-                    (kind: Text(" / ")), 
-                    (kind: Property(Status(Duration))), 
+                    (kind: Property(Status(Elapsed))),
+                    (kind: Text(" / ")),
+                    (kind: Property(Status(Duration))),
                     (kind: Group([
-                        (kind: Text(" (")), 
-                        (kind: Property(Status(Bitrate))), 
+                        (kind: Text(" (")),
+                        (kind: Property(Status(Bitrate))),
                         (kind: Text(" kbps)")),
                     ])),
                 ],
@@ -682,17 +684,16 @@
   # -------------------------------------------------------------
   services.mpd-mpris = {
     enable = true;
-    
+
     # We alter the package wrapper directly to parse your exact local path strings
     package = pkgs.symlinkJoin {
       name = "mpd-mpris-wrapped";
-      paths = [ pkgs.mpd-mpris ];
-      buildInputs = [ pkgs.makeWrapper ];
+      paths = [pkgs.mpd-mpris];
+      buildInputs = [pkgs.makeWrapper];
       postBuild = ''
         wrapProgram $out/bin/mpd-mpris \
           --add-flags "--host ${config.home.homeDirectory}/.config/mpd/socket"
       '';
     };
   };
-
 }
