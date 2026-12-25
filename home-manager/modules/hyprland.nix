@@ -27,13 +27,13 @@
     xdg-utils # provides xdg-open
   ];
 
-  programs.waybar = {
-    enable = true;
-    systemd = {
-      enable = true;
-      targets = ["hyprland-session.target"];
-    };
-  };
+  # programs.waybar = {
+  #   enable = true;
+  #   systemd = {
+  #     enable = true;
+  #     targets = ["hyprland-session.target"];
+  #   };
+  # };
 
   ##########################################
   #          hypridle

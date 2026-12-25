@@ -54,14 +54,14 @@
 
   # Ollama
 
-  services.ollama = {
-    enable = true;
-    package = pkgs.ollama-cuda; # Forced GPU acceleration
-    loadModels = [
-      "qwen3.5:9b" # Swap to the 3.5 agent-native generation
-    ];
-    environmentVariables = {
-      CUDA_CACHE_PATH = "/var/lib/ollama/.nv";
-    };
-  };
+  #services.ollama = {
+  # enable = true;
+  # package = pkgs.ollama-cuda; # Forced GPU acceleration
+  # loadModels = [
+  #  "qwen3.5:9b" # Swap to the 3.5 agent-native generation
+  # ];
+  # environmentVariables = {
+  #   CUDA_CACHE_PATH = "/var/lib/ollama/.nv";
+  # };
+  #};
 }

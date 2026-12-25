@@ -81,6 +81,15 @@ require("environment")
 ---- LOOK AND FEEL ----
 -----------------------
 
+local has_colors, colors = pcall(require, "colors")
+if not has_colors or type(colors) ~= "table" then
+	colors = {
+		active_border_1 = "rgba(33ccffee)",
+		active_border_2 = "rgba(00ff99ee)",
+		inactive_border = "rgba(595959aa)",
+	}
+end
+
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
 	general = {
@@ -90,8 +99,8 @@ hl.config({
 		border_size = 1,
 
 		col = {
-			active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-			inactive_border = "rgba(595959aa)",
+			active_border = { colors = { colors.active_border_1, colors.active_border_2 }, angle = 45 },
+			inactive_border = colors.inactive_border,
 		},
 
 		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps

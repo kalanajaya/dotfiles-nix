@@ -3,15 +3,15 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("systemctl --user start plasma-polkit-agent.service")
   --#hl.exec_cmd("swaync &")
   --hl.exec_cmd("waybar &")
-  hl.exec_cmd("quickshell -c toothpick &") --testing quickshell
+  --hl.exec_cmd("quickshell -c toothpick &") --testing quickshell
 
   -- Clipboard: history
   --hl.exec_cmd("wl-paste --watch cliphist store")
   hl.exec_cmd(
-    "wl-paste --type text --watch bash -c 'cliphist store && qs -c $qsConfig ipc call cliphistService update'"
+    "wl-paste --type text --watch bash -c 'cliphist store && qs -c toothpick ipc call cliphistService update'"
   )
   hl.exec_cmd(
-    "wl-paste --type image --watch bash -c 'cliphist store && qs -c $qsConfig ipc call cliphistService update'"
+    "wl-paste --type image --watch bash -c 'cliphist store && qs -c toothpick ipc call cliphistService update'"
   )
 
   hl.exec_cmd("nm-applet --indicator &")

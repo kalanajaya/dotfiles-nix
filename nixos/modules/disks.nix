@@ -3,7 +3,7 @@
   fileSystems."/mnt/Windows" = {
     device = "/dev/disk/by-uuid/1C7259027258E1D6";
     fsType = "ntfs-3g";
-    options = ["rw" "uid=1000" "gid=100" "dmask=007" "fmask=117" "nofail"];
+    options = ["rw" "uid=1000" "gid=100" "exec" "dmask=022" "fmask=022" "nofail"];
   };
 
   fileSystems."/boot/windows-efi" = {
@@ -12,4 +12,3 @@
     options = ["fmask=0077" "dmask=0077" "allow_utime=0"];
   };
 }
-

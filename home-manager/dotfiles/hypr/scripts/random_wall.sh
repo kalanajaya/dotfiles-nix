@@ -16,10 +16,24 @@ if [ -n "$NEW_WALL" ]; then
     wallust run -q "$NEW_WALL"
 
     # 3. Tell Quickshell to read the new colors
-    # Note: Ensure 'toothpick' is the correct config name, or remove the '-c toothpick' part if needed.
-    qs -c toothpick ipc call themeService updateColors
+    qs -c toothpick ipc call themeService updateColors 2>/dev/null || true
 
-    # (Optional) Tell other apps to reload
-    # killall -SIGUSR1 kitty # Reload Kitty colors
-    # killall -SIGUSR2 waybar # Reload Waybar
+    # 4. Live reload applications
+    # Terminal (Kitty)
+    killall -SIGUSR1 kitty 2>/dev/null || true
+
+    # Hyprland window borders
+    hyprctl reload 2>/dev/null || true
+
+    # GTK applications (broadcast theme refresh)
+    if command -v gsettings >/dev/null 2>&1; then
+        gsettings set org.gnome.desktop.interface color-scheme 'prefer-light' 2>/dev/null
+        gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null
+    fi
+
+    # KDE / Qt applications (Dolphin, Okular, etc.)
+    if command -v plasma-apply-colorscheme >/dev/null 2>&1; then
+        kwriteconfig6 --file kdeglobals --group General --key ColorScheme "" 2>/dev/null || true
+        plasma-apply-colorscheme Wallust 2>/dev/null || true
+    fi
 fi

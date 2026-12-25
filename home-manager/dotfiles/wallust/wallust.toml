@@ -4,6 +4,10 @@ color_space = "lab" # CIELAB color space for better harmony
 
 [templates]
 quickshell = { template = "quickshell.json", target = "~/.cache/wallust/quickshell-colors.json" }
-
-# You can add templates for other apps here too, e.g., Neovim, Waybar, Kitty
-# kitty = { template = "kitty.conf", target = "~/.config/kitty/colors.conf" }
+kitty = { template = "kitty.conf", target = "~/.config/kitty/colors.conf" }
+gtk3 = { template = "gtk-colors.css", target = "~/.config/gtk-3.0/colors.css" }
+gtk4 = { template = "gtk-colors.css", target = "~/.config/gtk-4.0/colors.css" }
+hypr = { template = "hyprland-colors.lua", target = "~/.config/hypr/colors.lua" }
+kde = { template = "kde-colors.colors", target = "~/.local/share/color-schemes/Wallust.colors" }
+fuzzel = { template = "fuzzel.ini", target = "~/.config/fuzzel/fuzzel.ini" }
+rofi = { template = "rofi-colors.rasi", target = "~/.config/rofi/colors.rasi" }

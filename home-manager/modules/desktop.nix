@@ -27,4 +27,3 @@
     (btop.override {cudaSupport = true;})
   ];
 }
-

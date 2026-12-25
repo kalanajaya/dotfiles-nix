@@ -9,7 +9,6 @@ in {
     ./modules/mpd.nix
     ./modules/terminal.nix
     ./modules/apps.nix
-    ./modules/defaults.nix
     ./modules/hyprland.nix
     ./modules/yazi.nix
     ./modules/network.nix

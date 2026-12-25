@@ -694,6 +694,9 @@
         wrapProgram $out/bin/mpd-mpris \
           --add-flags "--host ${config.home.homeDirectory}/.config/mpd/socket"
       '';
+      meta = {
+        mainProgram = "mpd-mpris";
+      };
     };
   };
 }

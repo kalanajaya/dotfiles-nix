@@ -40,7 +40,7 @@
     isort
 
     # --- Flutter & Android ---
-    flutter
+    #flutter
     android-tools # adb, fastboot
     firebase-tools
     temurin-bin-25
@@ -61,8 +61,7 @@
     qt6.qtdeclarative
 
     # --- Database & Editor ---
-    dbeaver-bin
+    #dbeaver-bin
     neovim
   ];
 }
-

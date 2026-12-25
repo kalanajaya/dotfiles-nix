@@ -103,9 +103,13 @@ hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/random_
 
 -------- VVVVV Credit : illogical impulse (end-4)
 -- Clipboard history
---hl.bind("SUPER + V", hl.dsp.exec_cmd(
---        qsIsAlive .. " || pkill fuzzel || cliphist list | fuzzel --match-mode fzf --dmenu | cliphist decode | wl-copy"),
---    { description = "Utilities: Clipboard history >> clipboard" })
+hl.bind(
+	mainMod .. " + V",
+	hl.dsp.exec_cmd(
+		"qs -c toothpick ipc call clipboard toggle || (pkill fuzzel || cliphist list | fuzzel --match-mode fzf --dmenu | cliphist decode | wl-copy)"
+	),
+	{ description = "Utilities: Clipboard history >> clipboard" }
+)
 
 -- Emoji Keyboard
 --hl.bind("SUPER + Period", hl.dsp.exec_cmd(

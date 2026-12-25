@@ -21,6 +21,7 @@
     */
 
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable"; # unstable base
+    nur.url = "github:nix-community/NUR";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs"; # use the same nixpkgs version defined above

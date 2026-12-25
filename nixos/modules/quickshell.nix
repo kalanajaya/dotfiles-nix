@@ -1,15 +1,15 @@
 {
-  config,
   pkgs,
   ...
 }: {
-  # Dependencies for quickshell configuration toothpick
+  # Toothpick / Quickshell System-level integration
+  #
+  # Note: Bluetooth (BlueZ), NetworkManager, and nm-applet are already
+  # configured in your `modules/network.nix`.
+  #
+  # Add here only system-wide packages or services uniquely required
+  # for the shell that aren't already covered in your base system.
   environment.systemPackages = with pkgs; [
-    bluez
-    dbus
-    networkmanagerapplet # <--- This provides nm-connection-editor
-
-    wallust # automatic color generation based on wallpaper
-    awww # wallpaper manager
+    # Kept clean - base services are managed in their respective modules.
   ];
 }
